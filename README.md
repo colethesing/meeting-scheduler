@@ -97,5 +97,5 @@ See **CSCI450_Deployment_Guide.docx** for step-by-step Azure instructions.
 
 | Member | Contributions |
 |---|---|
-| Cole Thesing | Code creation, Deployment guide, and troubleshooting |
+| Cole Thesing | Created the Flask application and tests, tested it locally, and set up the GitHub repository. Made the first Azure deployment attempt (resource group, PostgreSQL server) and documented the region-policy and App Service quota errors. Drafted the deployment guide and architecture diagram. |
 | *Ryan Wetzstein* | *Deployment to Azure, Evidence, Appended troubleshooting record, and did update demonstration* |
