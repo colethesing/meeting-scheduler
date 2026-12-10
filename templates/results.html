@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Results · {{ poll.title }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ poll.title }} — results</h1>
+  {% if poll.description %}<p class="description">{{ poll.description }}</p>{% endif %}
+  <p class="muted">{{ responses|length }} participant{{ 's' if responses|length != 1 }} so far.</p>
+
+  {% if responses %}
+  <div class="table-wrap">
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>Participant</th>
+          {% for s in slots %}<th>{{ s.starts_at|pretty_time }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in responses %}
+        <tr>
+          <td>{{ r.participant_name }}</td>
+          {% for s in slots %}
+            {% if s.id in r.available %}<td class="yes">✓</td>{% else %}<td class="no">–</td>{% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>Available</th>
+          {% for s in slots %}<th>{{ counts[s.id] }} / {{ responses|length }}</th>{% endfor %}
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  {% else %}
+  <p>No one has responded yet. Share the link below to collect availability.</p>
+  {% endif %}
+
+  <label for="share">Shareable link</label>
+  <div class="share">
+    <input id="share" value="{{ share_url }}" readonly>
+    <button type="button" class="secondary" data-copy="#share">Copy</button>
+  </div>
+  <div class="actions">
+    <a class="button primary" href="{{ url_for('view_poll', poll_id=poll.id) }}">Add or update my availability</a>
+  </div>
+</section>
+{% endblock %}

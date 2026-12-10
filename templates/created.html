@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ poll.title }} · Meeting Scheduler{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Poll created 🎉</h1>
+  <p><strong>{{ poll.title }}</strong> with {{ slots|length }} proposed time{{ 's' if slots|length != 1 }}.</p>
+  <label for="share">Share this link with participants</label>
+  <div class="share">
+    <input id="share" value="{{ share_url }}" readonly>
+    <button type="button" class="secondary" data-copy="#share">Copy</button>
+  </div>
+  <div class="actions">
+    <a class="button primary" href="{{ url_for('view_poll', poll_id=poll.id) }}">Add my availability</a>
+    <a class="button secondary" href="{{ url_for('results', poll_id=poll.id) }}">View results</a>
+  </div>
+</section>
+{% endblock %}

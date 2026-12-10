@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Create a meeting poll</h1>
+  <p class="muted">Propose a few times, share the link, and see when everyone is free.</p>
+
+  <form method="post" action="{{ url_for('create_poll') }}" id="poll-form">
+    <label for="title">Meeting title *</label>
+    <input id="title" name="title" maxlength="120" required value="{{ form.title if form else '' }}"
+           placeholder="Project sync">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" maxlength="1000" rows="3"
+              placeholder="Agenda, location, or video link">{{ form.description if form else '' }}</textarea>
+
+    <div class="row">
+      <div>
+        <label for="organizer">Your name</label>
+        <input id="organizer" name="organizer" maxlength="60" value="{{ form.organizer if form else '' }}">
+      </div>
+      <div>
+        <label for="duration">Length (minutes)</label>
+        <input id="duration" name="duration" type="number" min="5" max="600" step="5"
+               value="{{ form.duration if form else 60 }}">
+      </div>
+    </div>
+
+    <label>Proposed dates and times *</label>
+    <div id="slots">
+      {% set existing = slots if slots else ['', ''] %}
+      {% for s in existing %}
+      <div class="slot-row">
+        <input type="datetime-local" name="slot" value="{{ s }}" aria-label="Proposed time">
+        <button type="button" class="link remove-slot" aria-label="Remove time">✕</button>
+      </div>
+      {% endfor %}
+    </div>
+    <button type="button" class="secondary" id="add-slot">+ Add another time</button>
+
+    <div class="actions">
+      <button type="submit" class="primary">Create poll</button>
+    </div>
+  </form>
+</section>
+
+{% if recent %}
+<section class="card">
+  <h2>Recent polls</h2>
+  <ul class="plain">
+    {% for p in recent %}
+    <li><a href="{{ url_for('results', poll_id=p.id) }}">{{ p.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
