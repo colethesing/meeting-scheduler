@@ -1,0 +1,16 @@
+2026-12-10T04:50:35.5070208Z  + gunicorn==27.0.1
+2026-12-10T04:51:19.2969636Z State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Container meeting-scheduler-1e57d3 successfully created and is running., DetailsLevel: INFO
+2026-12-10T04:51:19.3828610Z State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-10T04:52:44.8488798Z Site's appCommandLine: gunicorn --bind=0.0.0.0 --timeout 600 app:app
+2026-12-10T04:52:46.3245088Z Launching oryx with: create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -virtualEnvName antenv -defaultApp /opt/defaultsite -userStartupCommand 'gunicorn --bind=0.0.0.0 --timeout 600 app:app'
+2026-12-10T04:53:10.7562432Z [2026-12-10 04:53:10 +0000] [1958] [INFO] Starting gunicorn 27.0.1
+2026-12-10T04:53:10.7652905Z [2026-12-10 04:53:10 +0000] [1958] [INFO] Listening at: http://0.0.0.0:8000 (1958)
+2026-12-10T04:53:10.8346031Z [2026-12-10 04:53:10 +0000] [1964] [INFO] Booting worker with pid: 1964
+2026-12-10T04:53:11.4040794Z [2026-12-10 04:53:11 +0000] [1958] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+2026-12-10T04:53:14.0691756Z 2026-12-10 04:53:14,002 INFO [db] Database ready (backend=postgres)
+2026-12-10T04:53:14.7019349Z State: Starting, Action: WarmUpProbeSucceeded, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Site startup probe succeeded after 114.6387605 seconds., DetailsLevel: INFO
+2026-12-10T04:53:15.8720756Z Site started.
+2026-12-10T04:53:15.8730423Z State: Started, Action: None, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Site started at 12/10/2026 04:53:15 (UTC), DetailsLevel: INFO
+2026-12-10T04:56:08.4829948Z 2026-12-10 04:56:08,477 INFO [app] Poll created id=YXx8GkJq slots=2
+2026-12-10T04:57:20.6686815Z 2026-12-10 04:57:20,668 INFO [app] Poll created id=JvhTZ7CT slots=3
+2026-12-10T04:58:12.8581470Z 2026-12-10 04:58:12,857 INFO [app] Poll created id=rRHD_Akg slots=2

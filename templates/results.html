@@ -7,6 +7,12 @@
   <p class="muted">{{ responses|length }} participant{{ 's' if responses|length != 1 }} so far.</p>
 
   {% if responses %}
+  {% set best = counts.values()|max %}
+  {% if best > 0 %}
+  <p class="best-time"><strong>Best time{{ 's' if counts.values()|select('equalto', best)|list|length > 1 }}:</strong>
+    {% for s in slots if counts[s.id] == best %}{{ s.starts_at|pretty_time }}{{ ', ' if not loop.last }}{% endfor %}
+    ({{ best }} of {{ responses|length }} available)</p>
+  {% endif %}
   <div class="table-wrap">
     <table class="grid">
       <thead>

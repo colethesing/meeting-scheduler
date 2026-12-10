@@ -4,7 +4,7 @@ A small web app for scheduling meetings. An organizer creates a poll with propos
 
 It runs on **Azure App Service (Linux, Python)** and stores data in **Azure Database for PostgreSQL – Flexible Server**. Locally it uses a SQLite file, so you don't need a database server to develop.
 
-**Live app:** `https://<your-app-name>.azurewebsites.net` *(fill in after deployment)*
+**Live app:** https://meeting-scheduler-1e57d3.azurewebsites.net
 
 ## Features
 

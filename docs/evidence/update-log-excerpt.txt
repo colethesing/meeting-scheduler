@@ -1,0 +1,7 @@
+2026-12-10T05:05:21.7754903Z [2026-12-10 05:05:21 +0000] [1962] [INFO] Booting worker with pid: 1962
+2026-12-10T05:05:23.3423809Z 2026-12-10 05:05:23,336 INFO [db] Database ready (backend=postgres)
+2026-12-10T05:05:23.3431310Z 2026-12-10 05:05:23,342 INFO [app] Meeting Scheduler v1.1.0 starting (database=postgres)
+2026-12-10T05:05:24.5036917Z Site started.
+2026-12-10T05:05:24.5039531Z State: Started, Action: None, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Site started at 12/10/2026 05:05:24 (UTC), DetailsLevel: INFO
+2026-12-10T05:05:44.8135110Z State: Stopping, Action: StoppingSite, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Site started at 12/10/2026 04:53:15 (UTC), DetailsLevel: INFO
+2026-12-10T05:05:44.8447991Z State: Stopping, Action: StoppingSiteContainers, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Site started at 12/10/2026 04:53:15 (UTC), DetailsLevel: INFO
