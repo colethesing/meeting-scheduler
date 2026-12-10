@@ -98,4 +98,4 @@ See **CSCI450_Deployment_Guide.docx** for step-by-step Azure instructions.
 | Member | Contributions |
 |---|---|
 | Cole Thesing | *fill in* |
-| *Partner* | *fill in* |
+| *Ryan Wetzstein* | *Deployment to Azure, Evidence, Appended troubleshooting record, and did update demonstration* |
